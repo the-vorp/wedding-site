@@ -1,0 +1,41 @@
+:root {
+  --cream: #f9f6ee;
+  --paper: #efece4;
+  --forest: #364a38;
+  --ink: #3b3a35;
+  --muted: #7a776c;
+  --line: #b9b4a4;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --script: 'Pinyon Script', cursive;
+  --sans: 'Lato', system-ui, sans-serif;
+  --pad: clamp(1.5rem, 6vw, 5rem);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 300 0.95rem/1.8 var(--sans);
+}
+h1, h2, h3 { font-family: var(--serif); font-weight: 300; line-height: 1.15; margin: 0 0 1rem; }
+h2 { font-size: clamp(1.8rem, 3.2vw, 2.6rem); }
+p { margin: 0 0 1rem; max-width: 46ch; }
+.script { font-family: var(--script); font-weight: 400; }
+.section { padding: clamp(4rem, 9vw, 8rem) var(--pad); }
+.wrap { max-width: 1100px; margin: 0 auto; }
+
+/* buttons in pill-shape */
+.btn {
+  display: inline-block; padding: 0.55rem 1.8rem; border: 1px solid currentColor;
+  border-radius: 999px; background: none; color: inherit; cursor: pointer;
+  font: 300 0.8rem var(--serif); letter-spacing: 0.06em; text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+/* hovering over button changes colors */
+.btn:hover { background: var(--ink); color: var(--cream); }
+.dark .btn:hover { background: var(--cream); color: var(--forest); }
+:focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; }
+.dark :focus-visible { outline-color: var(--cream); }
+
+/* create image slot */
+.img { background: #cfc9b6 center / cover no-repeat; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
